@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tyler Olsen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       Base & Reset Styles (Minimalist White Aesthetic)
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #ffffff;
+      --bg-subtle: #fafafa;
+      --text-primary: #18181b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --border-light: #e4e4e7;
+      --accent: #18181b;
+      --accent-hover: #3f3f46;
+      --max-width: 800px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: color 0.15s ease, opacity 0.15s ease;
+    }
+
+    a:hover {
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       Top Navigation Bar
+       ========================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .site-title {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 0.25rem 0;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       Main Layout Container & Sections
+       ========================================================================== */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    section {
+      padding: 2.75rem 0;
+      border-bottom: 1px solid var(--border-light);
+      scroll-margin-top: 3.75rem;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin-bottom: 1.35rem;
+      text-transform: none;
+    }
+
+    /* ==========================================================================
+       About / Hero Section
+       ========================================================================== */
+    .about-grid {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 2.25rem;
+    }
+
+    .about-content {
+      flex: 1;
+    }
+
+    .about-name {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .about-subtitle {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 1.15rem;
+    }
+
+    .about-bio {
+      font-size: 0.975rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .about-bio + .about-bio {
+      margin-top: 0.85rem;
+    }
+
+    .photo-wrapper {
+      flex-shrink: 0;
+      width: 148px;
+      height: 148px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      background-color: var(--bg-subtle);
+      text-align: center;
+      padding: 0.5rem;
+    }
+
+    .photo-fallback span {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+
+    /* ==========================================================================
+       Experience & Education Entries
+       ========================================================================== */
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .entry-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.25rem 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .entry-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .entry-org {
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .entry-date {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .entry-submeta {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.45rem;
+    }
+
+    .entry-bullets {
+      margin-top: 0.45rem;
+      padding-left: 1.15rem;
+      color: var(--text-secondary);
+      font-size: 0.9375rem;
+    }
+
+    .entry-bullets li {
+      margin-bottom: 0.35rem;
+    }
+
+    .entry-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ==========================================================================
+       Projects / Activities Cards
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .project-card {
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 1.2rem 1.25rem;
+      background-color: var(--bg-page);
+      transition: border-color 0.15s ease;
+    }
+
+    .project-card:hover {
+      border-color: #cbd5e1;
+    }
+
+    .project-title {
+      font-size: 0.975rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    .project-desc {
+      font-size: 0.915rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       Skills & Interests Pills / Lists
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skill-group h3 {
+      font-size: 0.925rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .skill-group p {
+      font-size: 0.915rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      list-style: none;
+    }
+
+    .pill-item {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 0.4rem 0.9rem;
+    }
+
+    /* ==========================================================================
+       Contact Section
+       ========================================================================== */
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-label {
+      font-weight: 500;
+      color: var(--text-primary);
+      min-width: 90px;
+    }
+
+    .contact-link {
+      color: var(--text-primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border-light);
+    }
+
+    .contact-link:hover {
+      text-decoration-color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    footer {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 2.5rem;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* ==========================================================================
+       Responsive Adjustments
+       ========================================================================== */
+    @media (max-width: 640px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.8rem 1.25rem;
+        gap: 0.55rem;
+      }
+
+      .nav-links {
+        gap: 0.65rem 1rem;
+      }
+
+      main {
+        padding: 0 1.25rem 3rem;
+      }
+
+      section {
+        padding: 2.15rem 0;
+        scroll-margin-top: 5.25rem;
+      }
+
+      .about-grid {
+        flex-direction: column-reverse;
+        gap: 1.35rem;
+      }
+
+      .photo-wrapper {
+        width: 116px;
+        height: 116px;
+      }
+
+      .about-name {
+        font-size: 1.65rem;
+      }
+
+      .entry-header {
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <nav class="nav-container" aria-label="Primary Navigation">
+      <a href="#about" class="site-title">Tyler Olsen</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#interests">Interests</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- About Section -->
+    <section id="about">
+      <div class="about-grid">
+        <div class="about-content">
+          <h1 class="about-name">Tyler Olsen</h1>
+          <p class="about-subtitle">Business Administration (Marketing Concentration) &middot; Westford, MA</p>
+          <p class="about-bio">
+            I am a student based in Westford, MA, pursuing a Business Administration major with a Marketing Concentration at the University of Massachusetts Lowell (starting September 2026), following Sports Management studies at Southern New Hampshire University.
+          </p>
+          <p class="about-bio">
+            My background includes ballpark field and event operations at LeLacheur Park, youth recreation and flag football camp leadership in Westford, high school sports journalism, and hockey social media content creation.
+          </p>
+        </div>
+
+        <!-- Profile Photo (place your photo file as photo.jpg in the same folder) -->
+        <div class="photo-wrapper">
+          <img
+            src="photo.jpg"
+            alt="Tyler Olsen"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="photo-fallback" aria-label="Tyler Olsen Initials">
+            <span>TO</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+      <h2>Experience</h2>
+      <div class="entry-list">
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title">Grounds Crew Member <span class="entry-org">&mdash; LeLacheur Park at UMass Lowell</span></h3>
+            <span class="entry-date">May 2026 &ndash; Present</span>
+          </div>
+          <ul class="entry-bullets">
+            <li>Prepare the field for every Spinners and UMass Lowell baseball game.</li>
+            <li>Coordinate with the management of both clubs to make a schedule in regard to what they needed for their IO/BP setup and when we needed them off the field.</li>
+            <li>Coordinate all pregame/postgame on-field events such as car shows and sleepovers at the ballpark.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title">Counselor <span class="entry-org">&mdash; Westford Recreation</span></h3>
+            <span class="entry-date">Jun 2021 &ndash; Aug 2025</span>
+          </div>
+          <ul class="entry-bullets">
+            <li>Served as Sports and Games Director and Flag Football Counselor.</li>
+            <li>Supported and supervised children as they participated in their daily camp activities.</li>
+            <li>Worked within a large team of fellow counselors.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title">Staff Writer <span class="entry-org">&mdash; Westford Academy Ghostwriter</span></h3>
+            <span class="entry-date">Sept 2023 &ndash; Apr 2024</span>
+          </div>
+          <ul class="entry-bullets">
+            <li>Reported and posted sports game updates in real time on social media.</li>
+            <li>Produced articles about high school campus events and activities.</li>
+            <li>Interviewed players and coaches.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Projects & Activities Section -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+
+        <article class="project-card">
+          <div class="project-title">
+            <a href="https://www.instagram.com/beyondthebarnhockeynews/" target="_blank" rel="noopener noreferrer">@beyondthebarnhockeynews</a>
+            <span class="project-tag">Instagram</span>
+          </div>
+          <p class="project-desc">
+            Run an Instagram account highlighting current events and news for the NHL and the NCAA.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-title">
+            <span>SNHU ACHA Club Hockey</span>
+            <span class="project-tag">Athletics &amp; Media</span>
+          </div>
+          <p class="project-desc">
+            Played for the ACHA Club Hockey Team at Southern New Hampshire University and developed social media posts for the club hockey team.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+
+        <div class="skill-group">
+          <h3>Sports Media &amp; Social Content</h3>
+          <p>Real-time sports game updates on social media, Instagram news coverage (NHL &amp; NCAA), and team social media post creation.</p>
+        </div>
+
+        <div class="skill-group">
+          <h3>Journalism &amp; Interviewing</h3>
+          <p>Campus event and sports article writing, along with conducting interviews with players and coaches.</p>
+        </div>
+
+        <div class="skill-group">
+          <h3>Field &amp; Event Operations</h3>
+          <p>Baseball field preparation, club IO/BP schedule coordination with team management, and pregame/postgame on-field event coordination.</p>
+        </div>
+
+        <div class="skill-group">
+          <h3>Camp Leadership &amp; Teamwork</h3>
+          <p>Sports and games direction, flag football counseling, youth supervision, and large-team counselor collaboration.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="entry-list">
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title">University of Massachusetts Lowell <span class="entry-org">&mdash; Lowell, MA</span></h3>
+            <span class="entry-date">Starting Sep 2026</span>
+          </div>
+          <p class="entry-submeta">Major: Business Admin; Marketing Concentration</p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title">Southern New Hampshire University <span class="entry-org">&mdash; Manchester, NH</span></h3>
+            <span class="entry-date">Sept 2024 &ndash; Apr 2026</span>
+          </div>
+          <p class="entry-submeta">Major: Sports Management</p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-header">
+            <h3 class="entry-title">Westford Academy <span class="entry-org">&mdash; Westford, MA</span></h3>
+            <span class="entry-date">Aug 2020 &ndash; Jun 2024</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Interests Section -->
+    <section id="interests">
+      <h2>Interests</h2>
+      <ul class="pill-list">
+        <li class="pill-item">Sports</li>
+        <li class="pill-item">Comics</li>
+        <li class="pill-item">Movies</li>
+      </ul>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <ul class="contact-list">
+        <li class="contact-item">
+          <span class="contact-label">Email</span>
+          <a href="mailto:Tyler.olsen05@gmail.com" class="contact-link">Tyler.olsen05@gmail.com</a>
+        </li>
+        <li class="contact-item">
+          <span class="contact-label">Location</span>
+          <span>Westford, MA</span>
+        </li>
+        <li class="contact-item">
+          <span class="contact-label">Instagram</span>
+          <a href="https://www.instagram.com/beyondthebarnhockeynews/" target="_blank" rel="noopener noreferrer" class="contact-link">@beyondthebarnhockeynews</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <span>Tyler Olsen</span>
+    <span>Westford, MA</span>
+  </footer>
+
+</body>
+</html>
